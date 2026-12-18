@@ -47,6 +47,10 @@ npx serve .
 
 You can also deploy the folder as-is to any static hosting service (GitHub Pages, Netlify, Cloudflare Pages, etc.).
 
+### GitHub Codespaces
+
+Open the repository in a Codespace, then run `python3 -m http.server 8080 --bind 0.0.0.0` in the terminal. Codespaces forwards port 8080 and opens the dashboard in a browser.
+
 ### 3. Enter your credentials
 
 On first load you will see the **Connect to Last.fm** panel. Enter your Last.fm username and the API key you copied above, then click **Load My Stats**.
