@@ -1,0 +1,132 @@
+.concert-section {
+  margin-top: 24px;
+}
+
+.concert-intro,
+.concert-key-note,
+.concert-status {
+  color: inherit;
+  opacity: 0.78;
+}
+
+.concert-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  align-items: end;
+  gap: 14px;
+  margin: 20px 0 10px;
+}
+
+.concert-field {
+  display: grid;
+  gap: 7px;
+}
+
+.concert-field label {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.concert-field input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  color: inherit;
+  font: inherit;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+}
+
+.concert-field input:focus-visible {
+  outline: 2px solid #8b7cff;
+  outline-offset: 2px;
+}
+
+.concert-form .btn-primary {
+  min-height: 42px;
+}
+
+.concert-form .btn-primary:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.concert-key-note {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.concert-status {
+  min-height: 1.5em;
+  margin: 16px 0;
+}
+
+.concert-status[data-state="error"] {
+  color: #ff8a8a;
+  opacity: 1;
+}
+
+.concert-results.hidden {
+  display: none;
+}
+
+.concert-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 20px 0 28px;
+}
+
+.concert-stat,
+.concert-card {
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.concert-stat-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+  opacity: 0.7;
+}
+
+.concert-stat-value {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.concert-list-title {
+  margin: 0 0 12px;
+}
+
+.concert-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.concert-card h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.concert-card p {
+  margin: 4px 0;
+  font-size: 0.88rem;
+  opacity: 0.76;
+}
+
+.concert-card a {
+  color: inherit;
+}
+
+@media (max-width: 600px) {
+  .concert-form {
+    grid-template-columns: 1fr;
+  }
+}
