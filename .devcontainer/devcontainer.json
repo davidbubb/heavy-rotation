@@ -1,0 +1,11 @@
+{
+  "name": "Heavy Rotation",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Heavy Rotation",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}
