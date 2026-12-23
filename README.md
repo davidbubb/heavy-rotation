@@ -17,8 +17,9 @@ Heavy Rotation pulls your personal listening history from Last.fm and presents i
 | **Daily Scrobbles** | Bar chart of how many tracks you played each day over the last 14 days |
 | **Top Genres** | Doughnut chart of the most common tags across your top 10 artists |
 | **Artist Playcount Comparison** | Horizontal bar chart ranking your top 10 artists by total plays |
+| **Concert History** | Attended shows, recent setlists, and statistics from setlist.fm |
 
-All data is fetched live from Last.fm every time you load the page (or switch time periods). Nothing is stored on a server.
+Listening data is fetched live from Last.fm. Concert history is fetched from setlist.fm when you submit its credentials. Nothing is stored on a server.
 
 ---
 
@@ -57,6 +58,8 @@ On first load you will see the **Connect to Last.fm** panel. Enter your Last.fm 
 
 Your credentials are saved to `localStorage` so you only need to enter them once per browser.
 
+After the dashboard loads, use **Concert History** to enter your setlist.fm username and API key. The username is saved in `localStorage`; the API key is kept in `sessionStorage` for the current browser session. The key is sent directly from your browser to setlist.fm.
+
 ---
 
 ## Features in detail
@@ -92,14 +95,16 @@ Artist images on Last.fm are sometimes missing or broken. When an image fails to
 heavy-rotation/
 ├── index.html          # Single-page shell and all markup
 ├── css/
-│   └── styles.css      # Dark-theme, mobile-first, custom-property-driven CSS
+│   ├── styles.css      # Dark-theme, mobile-first, custom-property-driven CSS
+│   └── concerts.css    # Concert history layout and responsive styles
 └── js/
     ├── api.js          # Last.fm API wrapper (fetch helper + public methods)
     ├── charts.js       # Chart.js rendering layer (bar, doughnut, horizontal bar)
-    └── app.js          # Main controller (state, events, rendering)
+    ├── app.js          # Main controller (state, events, rendering)
+    └── concerts.js     # setlist.fm attended-show history and statistics
 ```
 
-Scripts are loaded in dependency order at the bottom of `index.html`: `api.js` → `charts.js` → `app.js`.
+Scripts are loaded in dependency order at the bottom of `index.html`: `api.js` → `charts.js` → `app.js` → `concerts.js`.
 
 ---
 
@@ -119,7 +124,9 @@ Because there is no backend, the Last.fm API key is held in `localStorage` and s
 
 ### localStorage for credential persistence
 
-Credentials are saved to `localStorage` under two fixed keys (`hv_username`, `hv_apikey`). On subsequent visits the form is pre-filled and the dashboard loads automatically, avoiding the need to re-enter credentials each time. Nothing beyond those two strings is persisted.
+Last.fm credentials are saved to `localStorage` under two fixed keys (`hv_username`, `hv_apikey`). On subsequent visits the form is pre-filled and the dashboard loads automatically, avoiding the need to re-enter credentials each time.
+
+The setlist.fm username is saved as `hv_setlist_username` in `localStorage`. Its API key is saved as `hv_setlist_apikey` in `sessionStorage`, so it is cleared when the browser session ends.
 
 ### XSS protection via explicit escaping
 
@@ -156,3 +163,4 @@ Any modern evergreen browser (Chrome, Firefox, Edge, Safari). Internet Explorer 
 - [`user.getTopTracks`](https://www.last.fm/api/show/user.getTopTracks)
 - [`user.getRecentTracks`](https://www.last.fm/api/show/user.getRecentTracks)
 - [`artist.getTopTags`](https://www.last.fm/api/show/artist.getTopTags)
+- [setlist.fm attended setlists API](https://api.setlist.fm/docs/1.0/resource_User.html)
